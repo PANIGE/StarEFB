@@ -1,0 +1,3 @@
+[submodule "StarBridger"]
+	path = StarBridger
+	url = https://github.com/PANIGE/StarBridger.git

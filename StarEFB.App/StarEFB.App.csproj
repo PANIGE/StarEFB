@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ppy.osu.Framework" Version="2026.1124.0" />
+    <PackageReference Include="StarBridger.SDK" Version="0.1.0-preview.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\StarBridger\StarBridger.Telemetry\StarBridger.Telemetry.csproj" />
+    <ProjectReference Include="..\StarEFB.Ressources\StarEFB.Ressources.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="UI\Components\MenuSelector\" />
+  </ItemGroup>
+</Project>
