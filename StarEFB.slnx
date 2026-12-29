@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Core/">
     <Project Path="StarEFB.App/StarEFB.App.csproj" />
+    <Project Path="StarEFB.Navigation/StarEFB.Navigation.csproj" Id="88373cba-2e8e-45f2-8150-761528f95ded" />
     <Project Path="StarEFB.Ressources/StarEFB.Ressources.csproj" Id="79dfc84f-5078-4ae9-81f9-a189711e2bc2" />
   </Folder>
 

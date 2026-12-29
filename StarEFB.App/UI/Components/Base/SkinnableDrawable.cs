@@ -15,6 +15,8 @@ public abstract partial class SkinnableDrawable : CompositeDrawable
 
   protected Theme CurrentTheme => ThemeManager.CurrentTheme;
 
+  private List<Action<Theme>> SkinningActions { get; } = new();
+
   [BackgroundDependencyLoader]
   private void Load()
   {
@@ -31,6 +33,15 @@ public abstract partial class SkinnableDrawable : CompositeDrawable
   private void OnThemeChanged(Theme theme)
   {
     ApplyTheme(theme);
+    foreach (Action<Theme> action in SkinningActions)
+    {
+      action.Invoke(theme);
+    }
+  }
+
+  protected void AddSkinningAction(Action<Theme> @delegate)
+  {
+    SkinningActions.Add(@delegate);
   }
 
   protected abstract void ApplyTheme(Theme theme);

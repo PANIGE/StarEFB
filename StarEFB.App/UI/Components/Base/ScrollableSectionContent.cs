@@ -4,6 +4,7 @@ using osu.Framework.Graphics.Shapes;
 using osu.Framework.Input.Events;
 using osuTK;
 using StarEFB.App.Enums.Skinning;
+using StarEFB.App.Managers;
 using StarEFB.App.Skinning;
 using System;
 using System.Collections.Generic;
@@ -126,11 +127,11 @@ public partial class ScrollableSectionContent<T> : BasicScrollContainer<T> where
       Content.CornerExponent = Palette.CornerExponent;
 
       if (IsDragged)
-        this.FadeColour(DragColor, 100, Easing.Out);
+        this.FadeColour(DragColor, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
       else if (IsHovered)
-        this.FadeColour(HoverColor, 100, Easing.Out);
+        this.FadeColour(HoverColor, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
       else
-        this.FadeColour(BaseColor, 100, Easing.Out);
+        this.FadeColour(BaseColor, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
     }
   }
 }

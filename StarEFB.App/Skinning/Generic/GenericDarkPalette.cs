@@ -24,7 +24,7 @@ public sealed class GenericDarkPalette : ThemePalette
 
   // Identity
   public override Colour4 Primary => Colour4.FromHex("#65BCE8");
-  public override Colour4 PrimaryText => Colour4.FromHex("#09151D");
+  public override Colour4 PrimaryText => Colour4.FromHex("#409fde");
 
   // Structure
   public override Colour4 Border => Colour4.FromHex("#405361");

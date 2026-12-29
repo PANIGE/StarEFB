@@ -19,7 +19,7 @@ public class LocalisationStore : ILocalisationStore
 {
   public Language Language { get; }
   public bool Initilized { get; }
-  public string Path => $"DeltaDash.Game.Localisation.Resources.{Language}";
+  public string Path => $"StarEFB.App.Localisation.Resources.{Language}";
   public ResourceManager ResourceManager => field ??= new ResourceManager(Path, Assembly.GetExecutingAssembly());
 
   public LocalisationStore(Language language)

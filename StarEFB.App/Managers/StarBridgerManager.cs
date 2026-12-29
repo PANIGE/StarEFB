@@ -1,10 +1,9 @@
 ﻿using osu.Framework.Allocation;
 using osu.Framework.Threading;
 using StarBridger.Contracts.Enums;
-using StarBridger.SDK;
-using StarBridger.SDK.Enums;
-using StarEFB.App.Configuration;
+using StarBridger.Telemetry;
 using StarEFB.App.Enums.System;
+using StarEFB.App.Logging;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -16,7 +15,7 @@ public partial class StarBridgerManager : IDependencyInjectionCandidate
   [Resolved]
   private Scheduler MainScheduler { get; set; }
 
-  public StarBridgerClient Client { get; private set; }
+  public StarCitizenTelemetryService Client { get; private set; }
 
   public CancellationTokenSource CancellationTokenSource { get; private set; }
   public StarBridgerClientState ConnectionState 
@@ -40,35 +39,13 @@ public partial class StarBridgerManager : IDependencyInjectionCandidate
   [BackgroundDependencyLoader]
   private void Load(MainConfigManager config)
   {
-    bool online = config.Get<bool>(MainSettings.UseOnline);
-    StarBridgerClientOptions options;
+    Client = new StarCitizenTelemetryService(new OsuFrameworkLogger<StarCitizenTelemetryService>(), config.GetApiKey);
 
-    if (online)
-    {
-      options = new()
-      {
-        Endpoint = new Uri(config.Get<string>(MainSettings.OnlineUri)),
-        Intents = Intents.All,
-        Mode = ConnectionMode.Remote
-      };
-    }
-    else
-    {
-      options = new()
-      {
-        Intents = Intents.All,
-        Mode = ConnectionMode.Local
-      };
-    }
-
-    Client = new StarBridgerClient(options);
-
-    Client.Context.GameConnectionUpdated += c => MainScheduler.Add(() =>
+    Client.Connection.Subscribe(c => MainScheduler.Add(() =>
       {
         TelemetryState = c.Status;
         TelemetryStateChanged?.Invoke(c.Status, c.LastError);
-      });
-    // If we receive any form of connection state, it's the signal we are fully connected
+      }));
   }
 
   private async Task RunAsync(CancellationToken cancellation)
@@ -76,7 +53,9 @@ public partial class StarBridgerManager : IDependencyInjectionCandidate
     ConnectionState = StarBridgerClientState.Connecting;
     try
     {
-      await Client.RunAsync(cancellation);
+      await Client.StartAsync(cancellation);
+      if (Client.ExecuteTask is { } executeTask)
+        await executeTask;
       ConnectionState = StarBridgerClientState.Disconnected;
     }
     catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
@@ -89,12 +68,6 @@ public partial class StarBridgerManager : IDependencyInjectionCandidate
       MainScheduler.Add(() => ExceptionRaised?.Invoke(Client, e));
       ConnectionState = StarBridgerClientState.Faulted;
     }
-  }
-
-  public void Update()
-  {
-    if (ConnectionState == StarBridgerClientState.Connecting && Client.IsConnected)
-      ConnectionState = StarBridgerClientState.Connected;
   }
 
   public async Task StartClientAsync(CancellationToken token=default)
@@ -122,5 +95,7 @@ public partial class StarBridgerManager : IDependencyInjectionCandidate
   {
     if (CancellationTokenSource is { IsCancellationRequested: false } cts)
       await cts.CancelAsync();
+
+    await Client.StopAsync(CancellationToken.None);
   }
 }

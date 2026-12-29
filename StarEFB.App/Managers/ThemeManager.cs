@@ -1,7 +1,6 @@
 ﻿using osu.Framework.Allocation;
 using osu.Framework.Threading;
-using StarBridger.Contracts.Telemetry.Game.v1;
-using StarEFB.App.Configuration;
+using StarBridger.Contracts.Telemetry.Game.v2;
 using StarEFB.App.Enums.Skinning;
 using StarEFB.App.Utils;
 using System;
@@ -12,6 +11,7 @@ namespace StarEFB.App.Managers;
 
 public partial class ThemeManager : IDependencyInjectionCandidate
 {
+  public const float THEME_UPDATE_TRANSITION = 250;
   public Theme CurrentTheme { get; private set; }
   public event Action<Theme> ThemeChanged;
 
@@ -32,7 +32,7 @@ public partial class ThemeManager : IDependencyInjectionCandidate
   [BackgroundDependencyLoader] 
   private void Load()
   {
-    StarBridger.Client.Context.ActorUpdated += actor =>
+    StarBridger.Client.Actor.Subscribe(actor =>
     {
       bool seated = actor.State?.Locomotion == ActorLocomotionState.Seated;
 
@@ -43,14 +43,14 @@ public partial class ThemeManager : IDependencyInjectionCandidate
 
         _isPlayerSeated = seated;
       });
-    };
+    });
 
-    StarBridger.Client.Context.VehicleUpdated += vehicle =>
+    StarBridger.Client.Vehicle.Subscribe(vehicle =>
     {
       string shipName = vehicle.ClassName;
 
       MainScheduler.Add(() => _shipName = shipName);
-    };
+    });
 
     CurrentTheme = Theme.GenericDark;
   }

@@ -3,6 +3,7 @@ using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using StarEFB.App.Enums.Skinning;
+using StarEFB.App.Managers;
 using StarEFB.App.Skinning;
 using StarEFB.App.Utils;
 using System;
@@ -39,11 +40,11 @@ public partial class Segment<T> : SkinnableDrawable where T : Drawable
   protected override void ApplyTheme(Theme theme)
   {
     ThemePalette palette = theme.GetPalette();
-    this.TransformCornerRadiusTo(palette.CornerRadius, 250, Easing.OutQuint);
-    this.TransformCornerExponentTo(palette.CornerExponent, 250, Easing.OutQuint);
-    this.TransformBorderColourTo(palette.Border, 250, Easing.OutQuint);
-    this.TransformBorderThicknessTo(palette.BorderThickness, 250, Easing.OutQuint);
-    BackgroundBox.FadeColour(Raised ? palette.SurfaceElevated : palette.Surface, 250, Easing.OutQuint);
+    this.TransformCornerRadiusTo(palette.CornerRadius, ThemeManager.THEME_UPDATE_TRANSITION, Easing.OutQuint);
+    this.TransformCornerExponentTo(palette.CornerExponent, ThemeManager.THEME_UPDATE_TRANSITION, Easing.OutQuint);
+    this.TransformBorderColourTo(palette.Border, ThemeManager.THEME_UPDATE_TRANSITION, Easing.OutQuint);
+    this.TransformBorderThicknessTo(palette.BorderThickness, ThemeManager.THEME_UPDATE_TRANSITION, Easing.OutQuint);
+    BackgroundBox.FadeColour(Raised ? palette.SurfaceElevated : palette.Surface, ThemeManager.THEME_UPDATE_TRANSITION, Easing.OutQuint);
   }
   public void Add(T drawable)
   {

@@ -2,6 +2,7 @@
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Shapes;
 using StarEFB.App.Enums.Skinning;
+using StarEFB.App.Managers;
 using StarEFB.App.Skinning;
 using System;
 using System.Collections.Generic;
@@ -25,6 +26,6 @@ public partial class Background : SkinnableDrawable
 
   protected override void ApplyTheme(Theme theme)
   {
-    Box.FadeColour(ThemePalette.FromTheme(theme).Background, 250, Easing.OutQuint);
+    Box.FadeColour(ThemePalette.FromTheme(theme).Background, ThemeManager.THEME_UPDATE_TRANSITION, Easing.OutQuint);
   }
 }

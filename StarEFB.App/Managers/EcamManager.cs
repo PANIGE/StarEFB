@@ -26,10 +26,10 @@ public class EcamManager
 
   public void Update()
   {
-    EcamMenu? winner = Menus.MaxBy(s => s.GetCurrentWeight()) 
+    EcamMenu? winner = _menuMap.Values.MaxBy(s => s.GetCurrentWeight()) 
       ?? throw new InvalidOperationException("ECAM requires at least one registered menu.");
 
-    if (CandidateMenu == null || winner == CandidateMenu || winner.GetCurrentWeight() > CandidateMenu.GetCurrentWeight() + 10)
+    if (CandidateMenu == null || winner.GetCurrentWeight() > CandidateMenu.GetCurrentWeight() + 10)
     {
       CandidateMenu = winner;
     }

@@ -1,30 +1,33 @@
 ﻿using osu.Framework;
 using osu.Framework.Allocation;
 using osu.Framework.Configuration;
+using osu.Framework.Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Colour;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Textures;
+using osu.Framework.Input.Events;
 using osu.Framework.IO.Stores;
 using osu.Framework.Localisation;
 using osu.Framework.Platform;
 using osuTK;
-using osuTK.Graphics;
-using StarBridger.Contracts.Enums;
-using StarBridger.SDK;
-using StarBridger.SDK.Enums;
-using StarEFB.App.Configuration;
 using StarEFB.App.Enums.System;
 using StarEFB.App.Localisation;
 using StarEFB.App.Managers;
 using StarEFB.App.UI.Components.Base;
+using StarEFB.App.UI.Components.EcamMenuSelector;
 using StarEFB.App.UI.Components.Menus;
 using StarEFB.App.UI.Components.Menus.Debug;
+using StarEFB.App.UI.Components.Menus.Settings;
+using StarEFB.App.UI.Components.Status;
 using StarEFB.App.Utils;
 using StarEFB.Ressources;
 using System;
+using System.Buffers.Text;
+using System.IO;
 using System.Reflection;
+using System.Text;
 
 namespace SampleGame;
 
@@ -36,6 +39,8 @@ public partial class GameBase : Game
   protected StarBridgerManager StarBridger { get; private set; }
   protected ThemeManager Theme { get; private set; }
   protected EcamManager Ecam { get; private set; }
+  protected MenuSelector EcamMenuSelector { get; private set; }
+  protected NavigationManager NavigationManager { get; private set; }
   private Storage Storage { get; set; }
 
   protected GameBase()
@@ -85,10 +90,10 @@ public partial class GameBase : Game
       Depth = 0,
       Margin = new MarginPadding()
       {
-        Top = 15, 
-        Bottom = 150,
-        Left = 150,
-        Right = 15
+        Top = 55, 
+        Bottom = 110,
+        Left = 200,
+        Right = 10
       },
     };
     segment.DockWithInsets();
@@ -96,11 +101,19 @@ public partial class GameBase : Game
     InitializeMenus(segment);
 
     Content.Add(segment);
+    Content.Add(EcamMenuSelector);
+    Content.Add(new StatusBar
+    {
+      Origin = Anchor.BottomCentre,
+      Anchor = Anchor.BottomCentre,
+      RelativeSizeAxes = Axes.X,
+    });
   }
 
   private void InitializeMenus(Segment segment)
   {
     segment.Add(new DebugMenu());
+    segment.Add(new SettingsMenu());
   }
 
   private void InitializeDependencies()
@@ -109,19 +122,27 @@ public partial class GameBase : Game
     StarBridger = new StarBridgerManager();
     Theme = new ThemeManager();
     Ecam = new EcamManager();
+    EcamMenuSelector = new MenuSelector();
+    NavigationManager = new NavigationManager();
+
+    DependencyContainer.Cache(Resources);
 
     DependencyContainer.Cache(StarBridger);
     DependencyContainer.Cache(MainConfigManager);
     DependencyContainer.Cache(Theme);
     DependencyContainer.Cache(Ecam);
+    DependencyContainer.Cache(EcamMenuSelector);
+    DependencyContainer.Cache(NavigationManager);
 
     DependencyContainer.Inject(StarBridger);
     DependencyContainer.Inject(Theme);
+    DependencyContainer.Inject(NavigationManager);
   }
 
   protected override void Update()
   {
-    StarBridger.Update();
+    Ecam.Update();
+    Theme.Update();
     base.Update();
   }
 
@@ -147,11 +168,24 @@ public partial class GameBase : Game
     Textures.AddStore(new LargeTextureStore(Host.Renderer, textureLoaderStore));
     Textures.AddStore(new TextureStore(Host.Renderer, textureLoaderStore));
 
-    DependencyContainer.CacheAs(Resources);
 
     FontStore scaleAdjustedFontStore = new(null, null, 200);
     Fonts.AddStore(scaleAdjustedFontStore);
 
     // AddFont(Resources, @"Fonts/Varela/Varela", scaleAdjustedFontStore);
+  }
+
+  protected override bool OnKeyDown(KeyDownEvent e)
+  {
+    bool res = base.OnKeyDown(e);
+
+    switch (e.Key)
+    {
+      case osuTK.Input.Key.F12:
+        Ecam.ForcedMenu = Ecam.ForcedMenu == null ? Ecam.GetMenu(nameof(DebugMenu)) : null;
+        return true;
+    }
+
+    return res;
   }
 }
