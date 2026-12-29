@@ -1,15 +1,9 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
-using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+﻿using StarEFB.App.Enums.Skinning;
+using StarEFB.App.Managers.System;
 using StarEFB.App.UI.Components.Base;
 using StarEFB.App.UI.Components.EcamMenuSelector;
 using StarEFB.App.UI.Components.EcamMenuSelector.Components;
 using System;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Text;
 
 namespace StarEFB.App.UI.Components;
 
@@ -22,7 +16,7 @@ public abstract partial class EcamMenu : SkinnableDrawable
   public override bool HandleNonPositionalInput => _active;
 
   public abstract double GetCurrentWeight();
-  public abstract string MenuID { get; }
+  public virtual string MenuID => GetType().Name;
   protected virtual MenuSelectorButton? SelectorButton { get; } = null;
 
   [Resolved]
@@ -55,10 +49,5 @@ public abstract partial class EcamMenu : SkinnableDrawable
     Alpha = active ? 1 : 0;
     _active = active;
     X = active ? 0 : int.MaxValue;
-  }
-
-  protected override void ApplyTheme(Theme theme)
-  {
-    
   }
 }

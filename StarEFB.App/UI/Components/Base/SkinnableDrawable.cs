@@ -1,10 +1,7 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Graphics.Containers;
-using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+﻿using StarEFB.App.Enums.Skinning;
+using StarEFB.App.Managers.System;
 using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace StarEFB.App.UI.Components.Base;
 
@@ -44,7 +41,10 @@ public abstract partial class SkinnableDrawable : CompositeDrawable
     SkinningActions.Add(@delegate);
   }
 
-  protected abstract void ApplyTheme(Theme theme);
+  protected virtual void ApplyTheme(Theme theme)
+  {
+
+  }
 
   protected override void Dispose(bool isDisposing)
   {

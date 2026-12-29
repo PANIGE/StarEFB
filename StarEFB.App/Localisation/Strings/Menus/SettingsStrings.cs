@@ -1,7 +1,4 @@
 using osu.Framework.Localisation;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using StarEFB.App.Enums.Skinning;
 
 namespace StarEFB.App.Localisation.Strings.Menus;

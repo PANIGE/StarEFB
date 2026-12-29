@@ -1,12 +1,9 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
-using osu.Framework.Graphics.Shapes;
+﻿using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Localisation;
 using StarEFB.App.Constants;
 using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.System;
 using StarEFB.App.Skinning;
 using StarEFB.App.Utils;
 using System;
@@ -38,7 +35,7 @@ public partial class PairTextBox : SkinnableDrawable
   {
     Anchor = Anchor.CentreLeft,
     Origin = Anchor.CentreLeft,
-    Font = FontConstants.DefaultFont.With(size:30),
+    Font = FontConstants.Default.With(size:30),
     X = 10
   };
 

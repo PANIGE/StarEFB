@@ -1,20 +1,14 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
-using osu.Framework.Graphics.Shapes;
+﻿using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Input.Events;
 using osu.Framework.Localisation;
-using osuTK;
 using StarEFB.App.Constants;
 using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.System;
 using StarEFB.App.Skinning;
 using StarEFB.App.UI.Components.Base;
 using StarEFB.App.Utils;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace StarEFB.App.UI.Components.EcamMenuSelector.Components;
 
@@ -83,8 +77,8 @@ public partial class MenuSelectorButton : SkinnableDrawable
         Icon = Icon.Value,
         Size = new Vector2(20, 20),
         Margin = new MarginPadding(5f),
-        Anchor = Anchor.Centre,
-        Origin = Anchor.Centre
+        Anchor = Anchor.CentreLeft,
+        Origin = Anchor.CentreLeft
       };
       AddInternal(icon);
       x += 25;
@@ -95,7 +89,7 @@ public partial class MenuSelectorButton : SkinnableDrawable
       SpriteText text = new()
       {
         Text = Text.Value,
-        Font = FontConstants.DefaultFont.With(size: 14, weight: "Bold"),
+        Font = FontConstants.DefaultBold.With(size: 14),
         Anchor = Anchor.CentreLeft,
         Origin = Anchor.CentreLeft,
         Margin = new MarginPadding { Left = x + 5, Right = 5 }
@@ -126,7 +120,7 @@ public partial class MenuSelectorButton : SkinnableDrawable
 
     if (_forced != _wasForced)
     {
-      this.TransformBorderThicknessTo(_forced ? CurrentTheme.GetPalette().BorderThickness : 0, 100, Easing.Out);
+      this.TransformBorderThicknessTo(_forced ? CurrentTheme.GetPalette().BorderThickness * 3 : 0, 100, Easing.Out);
 
       _wasForced = _forced;
     }
@@ -201,15 +195,16 @@ public partial class MenuSelectorButton : SkinnableDrawable
   protected override void ApplyTheme(Theme theme)
   {
     ThemePalette palette = ThemePalette.FromTheme(theme);
+    BottomLine.FadeColour(palette.Primary, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
     BottomLine.TransformCornerRadiusTo(Math.Clamp(palette.CornerRadius, 0, 1.5f), ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
     BottomLine.TransformCornerExponentTo(palette.CornerExponent, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
 
     this.TransformCornerRadiusTo(palette.CornerRadius, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
     this.TransformCornerExponentTo(palette.CornerExponent, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
 
-    this.TransformBorderColourTo(palette.Border, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
+    this.TransformBorderColourTo(palette.Primary, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
 
     if (_active && Manager.ForcedMenu?.MenuID == MenuID)
-      this.TransformBorderThicknessTo(palette.BorderThickness, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
+      this.TransformBorderThicknessTo(palette.BorderThickness * 3, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out);
   }
 }

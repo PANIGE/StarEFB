@@ -1,11 +1,9 @@
-﻿using osu.Framework.Allocation;
-using StarEFB.App.UI.Components;
+﻿using StarEFB.App.UI.Components;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
-namespace StarEFB.App.Managers;
+namespace StarEFB.App.Managers.System;
 
 public class EcamManager
 {

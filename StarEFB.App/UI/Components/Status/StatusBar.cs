@@ -1,15 +1,11 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
-using osu.Framework.Graphics.Shapes;
+﻿using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Localisation;
-using osuTK;
 using StarBridger.Contracts.Enums;
 using StarEFB.App.Constants;
 using StarEFB.App.Enums.Skinning;
 using StarEFB.App.Localisation.Strings;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.System;
 using StarEFB.App.Skinning;
 using StarEFB.App.UI.Components.Base;
 using StarEFB.App.Utils;
@@ -35,6 +31,8 @@ public partial class StatusBar : SkinnableDrawable
   };
 
   private const float HEIGHT = 30;
+  private const float FONT_SIZE = 20;
+
   private readonly Box _bg = new()
   {
     RelativeSizeAxes = Axes.Both,
@@ -132,11 +130,9 @@ public partial class StatusBar : SkinnableDrawable
 
     StarCitizenConnectionStatus status = StarCitizenConnectionStatus.Disconnected;
 
-   
-
     SpriteIcon indicationMarker = new()
     {
-      Size = new Vector2(HEIGHT * 0.6f),
+      Size = new Vector2(FONT_SIZE),
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,
       Colour = Colour4.Gray,
@@ -147,12 +143,12 @@ public partial class StatusBar : SkinnableDrawable
 
     SpriteText indicationText = new()
     {
-      Font = FontConstants.DefaultFont.With(size: HEIGHT * 0.6f),
+      Font = FontConstants.DefaultBlack.With(size: FONT_SIZE),
       Text = "...",
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,
       Colour = Colour4.Gray,
-      X = HEIGHT*0.6f + 5,
+      X = FONT_SIZE + 5,
     };
 
     container.Add(indicationText);
@@ -187,7 +183,7 @@ public partial class StatusBar : SkinnableDrawable
 
     SpriteText indicationText = new()
     {
-      Font = FontConstants.DefaultFont.With(size: HEIGHT * 0.6f),
+      Font = FontConstants.DefaultBold.With(size: FONT_SIZE),
       Text = "...",
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,
@@ -195,7 +191,7 @@ public partial class StatusBar : SkinnableDrawable
 
     container.Add(indicationText);
 
-    Manager.Client.Actor.Subscribe(actor => indicationText.Text = actor.State?.Location?.Hierarchy.LastOrDefault()?.DisplayName ?? "Unknown", SubscriberGUID);
+    Manager.Client.Actor.Subscribe(actor => indicationText.Text = actor.State?.Location?.Hierarchy.LastOrDefault()?.DisplayName ?? GlobalStrings.Unknown, SubscriberGUID);
     AddSkinningAction(theme => indicationText.Colour = theme.GetPalette().Text);
 
     return container;
@@ -228,13 +224,13 @@ public partial class StatusBar : SkinnableDrawable
     SpriteText icon = new()
     {
       Text = FontAwesome.Solid.Stopwatch.Icon.ToString(),
-      Font = new FontUsage(FontAwesome.Solid.Stopwatch.Family, size: HEIGHT * 0.6f),
+      Font = new FontUsage(FontAwesome.Solid.Stopwatch.Family, size: FONT_SIZE),
     };
 
     SpriteText runtime = new()
     {
       Text = "00:00:00",
-      Font = FontConstants.DefaultFont.With(size: HEIGHT * 0.6f),
+      Font = FontConstants.Default.With(size: FONT_SIZE),
     };
 
     runtime.OnUpdate += _ => runtime.Text = getElapsedTime();
@@ -252,7 +248,7 @@ public partial class StatusBar : SkinnableDrawable
 
     container.Add(textFlow);
     container.Add(bg);
-    container.OnClickEvent += _ => 
+    container.OnClickEvent += _ =>
     {
       if (stopwatch.IsRunning)
       {
@@ -291,14 +287,14 @@ public partial class StatusBar : SkinnableDrawable
 
     SpriteText indicationText = new()
     {
-      Font = FontConstants.DefaultFont.With(size: HEIGHT * 0.6f),
+      Font = FontConstants.DefaultBold.With(size: FONT_SIZE),
       Text = "...",
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,
     };
 
     container.Add(indicationText);
-    string lastKnown = string.Empty;
+    LocalisableString lastKnown = GlobalStrings.Unknown;
 
     Manager.Client.Vehicle.Subscribe(vehicle =>
     {
@@ -340,7 +336,7 @@ public partial class StatusBar : SkinnableDrawable
 
     SpriteText indicationText = new()
     {
-      Font = FontConstants.DefaultFont.With(size: HEIGHT * 0.6f),
+      Font = FontConstants.DefaultBlack.With(size: FONT_SIZE),
       Text = "...",
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,

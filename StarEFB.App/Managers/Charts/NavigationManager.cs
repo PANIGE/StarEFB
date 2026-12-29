@@ -1,9 +1,8 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.IO.Stores;
+﻿using osu.Framework.IO.Stores;
 using StarEFB.Navigation;
 using System.IO;
 
-namespace StarEFB.App.Managers;
+namespace StarEFB.App.Managers.Charts;
 
 public partial class NavigationManager : IDependencyInjectionCandidate
 {

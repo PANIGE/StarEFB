@@ -1,7 +1,4 @@
-﻿using osu.Framework.Graphics;
-using osuTK.Graphics;
-
-namespace StarEFB.App.Skinning.Generic;
+﻿namespace StarEFB.App.Skinning.Generic;
 
 public sealed class GenericDarkPalette : ThemePalette
 {

@@ -1,7 +1,4 @@
-﻿using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
-using osu.Framework.Input.Events;
-using osu.Framework.Localisation;
+﻿using osu.Framework.Input.Events;
 using osuTK.Input;
 using System;
 

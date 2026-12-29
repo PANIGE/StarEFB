@@ -1,15 +1,10 @@
-using osu.Framework.Allocation;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Sprites;
-using osu.Framework.Graphics.UserInterface;
 using osu.Framework.Localisation;
-using osuTK;
 using StarEFB.App.Constants;
 using StarEFB.App.Enums.Skinning;
 using StarEFB.App.Enums.System;
 using StarEFB.App.Localisation.Strings.Menus;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.System;
 using StarEFB.App.UI.Components.Base;
 using StarEFB.App.UI.Components.EcamMenuSelector.Components;
 using StarEFB.App.Utils;
@@ -20,8 +15,6 @@ namespace StarEFB.App.UI.Components.Menus.Settings;
 
 internal partial class SettingsMenu : EcamMenu
 {
-  public override string MenuID => nameof(SettingsMenu);
-
   [Resolved]
   private StarBridgerManager StarBridgerManager { get; set; } = null!;
 
@@ -36,18 +29,20 @@ internal partial class SettingsMenu : EcamMenu
   private void Load(MainConfigManager config)
   {
     ScrollableSection scroll = new() { RelativeSizeAxes = Axes.Both };
+
     _content = new FillFlowContainer
     {
       AutoSizeAxes = Axes.Y,
       Direction = FillDirection.Vertical,
-      Spacing = new Vector2(0, 28),
+      Spacing = new Vector2(0, 10),
       Padding = new MarginPadding(20),
       Width = 780,
     };
+
     scroll.Add(_content);
     AddInternal(scroll);
 
-    _content.Add(CreateLabel(SettingsStrings.SettingsTitle, 40));
+    _content.Add(CreateLabel(SettingsStrings.SettingsTitle, 44, FontConstants.DefaultBlack));
 
     FillFlowContainer telemetry = CreateSection(SettingsStrings.TelemetrySection);
     PairTextBox key = new()
@@ -65,25 +60,25 @@ internal partial class SettingsMenu : EcamMenu
     _content.Add(telemetry);
 
     FillFlowContainer appearance = CreateSection(SettingsStrings.AppearanceSection);
+
     GenericTheme generic = config.Get<GenericTheme>(MainSettings.SelectedGenericTheme);
     DropDown<GenericTheme> genericDropdown = new(Enum.GetValues<GenericTheme>().ToDictionary(SettingsStrings.ThemeName, x => x), generic)
-    { 
-      RelativeSizeAxes = Axes.X, 
-      Height = 40 
+    {
+      RelativeSizeAxes = Axes.X,
+      Height = 40
     };
-
     genericDropdown.OnChange += () => config.SetValue(MainSettings.SelectedGenericTheme, genericDropdown.Selected);
-    appearance.Add(CreateLabel(SettingsStrings.GenericSkin, 20));
+
+    appearance.Add(CreateLabel(SettingsStrings.GenericSkin, 22));
     appearance.Add(genericDropdown);
     appearance.Add(CreateHint(SettingsStrings.GenericSkinTutorial));
 
     Theme configured = config.Get<Theme>(MainSettings.SelectedTheme);
     Theme manual = configured == Theme.Automatic ? Theme.GenericDark : configured;
-
     DropDown<Theme> skinDropdown = new(Enum.GetValues<Theme>().Where(x => x != Theme.Automatic).ToDictionary(SettingsStrings.ThemeName, x => x), manual)
-    { 
-      RelativeSizeAxes = Axes.X, 
-      Height = 40 
+    {
+      RelativeSizeAxes = Axes.X,
+      Height = 40
     };
 
     SkinnableCheckbox overrideAutomatic = new()
@@ -92,8 +87,8 @@ internal partial class SettingsMenu : EcamMenu
       RelativeSizeAxes = Axes.X,
       Height = 32,
     };
-
     overrideAutomatic.Current.Value = configured != Theme.Automatic;
+
     void UpdateOverride()
     {
       bool enabled = overrideAutomatic.Current.Value;
@@ -106,13 +101,14 @@ internal partial class SettingsMenu : EcamMenu
       if (overrideAutomatic.Current.Value)
         config.SetValue(MainSettings.SelectedTheme, skinDropdown.Selected);
     };
-
     overrideAutomatic.Current.ValueChanged += _ => UpdateOverride();
     skinDropdown.Enabled = overrideAutomatic.Current.Value;
+
     appearance.Add(overrideAutomatic);
-    appearance.Add(CreateLabel(SettingsStrings.Skin, 20));
+    appearance.Add(CreateLabel(SettingsStrings.Skin, 22));
     appearance.Add(skinDropdown);
     appearance.Add(CreateHint(SettingsStrings.AutomaticSkinTutorial));
+
     _content.Add(appearance);
   }
 
@@ -131,20 +127,24 @@ internal partial class SettingsMenu : EcamMenu
       Direction = FillDirection.Vertical,
       Spacing = new Vector2(0, 10),
     };
-    section.Add(CreateLabel(title, 24));
+    section.Add(CreateLabel(title, 26));
     return section;
   }
 
-  private SpriteText CreateLabel(LocalisableString text, float size)
+  private SpriteText CreateLabel(LocalisableString text, float size, FontUsage? usage = null)
   {
-    SpriteText label = new() { Text = text, Font = FontConstants.DefaultFont.With(size: size) };
+    SpriteText label = new()
+    {
+      Text = text,
+      Font = usage?.With(size: size) ?? FontConstants.Default.With(size: size)
+    };
     AddSkinningAction(t => label.Colour = t.GetPalette().Primary);
     return label;
   }
 
   private TextFlowContainer CreateHint(LocalisableString text)
   {
-    TextFlowContainer hint = new(s => s.Font = FontConstants.DefaultFont.With(size: 16))
+    TextFlowContainer hint = new(s => s.Font = FontConstants.DefaultLight.With(size: 17))
     {
       RelativeSizeAxes = Axes.X,
       AutoSizeAxes = Axes.Y,

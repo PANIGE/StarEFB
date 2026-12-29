@@ -1,7 +1,4 @@
-﻿using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
-using osu.Framework.Localisation;
-using osuTK;
+﻿using osu.Framework.Localisation;
 using System;
 
 namespace StarEFB.App.UI.Components.Base;
@@ -12,9 +9,6 @@ namespace StarEFB.App.UI.Components.Base;
 /// </summary>
 public partial class AutoScrollContainer : Container
 {
-  public Func<Drawable> GetTooltipTask { get; set; }
-  public Drawable CustomTooltipDrawable { get; set; } = null;
-
   /// <summary>
   ///   Scroll Speed, in px per ms
   /// </summary>
@@ -50,8 +44,6 @@ public partial class AutoScrollContainer : Container
     get => ScrollContent.Child;
     set => ScrollContent.Child = value;
   }
-
-  public bool Center { get; set; } = false;
 
   public Anchor ScrollAnchor { get => ScrollContent.Anchor; set => ScrollContent.Anchor = value; }
   public Anchor ScrollOrigin { get => ScrollContent.Origin; set => ScrollContent.Origin = value; }
@@ -90,12 +82,6 @@ public partial class AutoScrollContainer : Container
 
     AddInternal(ScrollContent);
   }
-
-  public LocalisableString? TooltipText { get; set; }
-
-  public LocalisableString? TooltipDesc { get; set; }
-
-  public Drawable CustomTooltip => GetTooltipTask != null ? GetTooltipTask() : CustomTooltipDrawable;
 
   protected override void Update()
   {

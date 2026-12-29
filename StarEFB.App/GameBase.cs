@@ -1,33 +1,24 @@
 ﻿using osu.Framework;
-using osu.Framework.Allocation;
 using osu.Framework.Configuration;
-using osu.Framework.Extensions;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Colour;
-using osu.Framework.Graphics.Containers;
-using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Textures;
 using osu.Framework.Input.Events;
 using osu.Framework.IO.Stores;
 using osu.Framework.Localisation;
 using osu.Framework.Platform;
-using osuTK;
 using StarEFB.App.Enums.System;
 using StarEFB.App.Localisation;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.Charts;
+using StarEFB.App.Managers.System;
 using StarEFB.App.UI.Components.Base;
 using StarEFB.App.UI.Components.EcamMenuSelector;
-using StarEFB.App.UI.Components.Menus;
+using StarEFB.App.UI.Components.Menus.ChartViewing;
+using StarEFB.App.UI.Components.Menus.ChartViewing.Components.POIBrowser;
 using StarEFB.App.UI.Components.Menus.Debug;
 using StarEFB.App.UI.Components.Menus.Settings;
 using StarEFB.App.UI.Components.Status;
 using StarEFB.App.Utils;
 using StarEFB.Ressources;
 using System;
-using System.Buffers.Text;
-using System.IO;
-using System.Reflection;
-using System.Text;
 
 namespace SampleGame;
 
@@ -41,7 +32,38 @@ public partial class GameBase : Game
   protected EcamManager Ecam { get; private set; }
   protected MenuSelector EcamMenuSelector { get; private set; }
   protected NavigationManager NavigationManager { get; private set; }
+  protected ManualChartsManager ManualChartsManager { get; private set; }
   private Storage Storage { get; set; }
+
+  private Segment MainDisplay { get; } = new()
+  {
+    Depth = 0,
+    Margin = new MarginPadding()
+    {
+      Top = 55,
+      Bottom = 110,
+      Left = 200,
+      Right = 10
+    },
+  };
+
+  private Segment RightDisplay { get; } = new()
+  {
+    Depth = 0,
+    X = 10,
+    Y = 10,
+    Width = 180,
+  };
+
+  private Segment BottomDisplay { get; } = new()
+  {
+    Depth = 0,
+    X = -10,
+    Y = -40,
+    Height = 60,
+    Anchor = Anchor.BottomRight,
+    Origin = Anchor.BottomRight,
+  };
 
   protected GameBase()
   {
@@ -85,22 +107,15 @@ public partial class GameBase : Game
       Depth = 1,
     });
 
-    Segment segment = new()
-    {
-      Depth = 0,
-      Margin = new MarginPadding()
-      {
-        Top = 55, 
-        Bottom = 110,
-        Left = 200,
-        Right = 10
-      },
-    };
-    segment.DockWithInsets();
+    MainDisplay.DockWithInsets();
+    RightDisplay.OnUpdate += drawable => drawable.Height = drawable.Parent.DrawHeight - 50;
+    BottomDisplay.OnUpdate += drawable => drawable.Width = drawable.Parent.DrawWidth - 210;
 
-    InitializeMenus(segment);
+    InitializeMenus();
 
-    Content.Add(segment);
+    Content.Add(MainDisplay);
+    Content.Add(RightDisplay);
+    Content.Add(BottomDisplay);
     Content.Add(EcamMenuSelector);
     Content.Add(new StatusBar
     {
@@ -110,10 +125,14 @@ public partial class GameBase : Game
     });
   }
 
-  private void InitializeMenus(Segment segment)
+  private void InitializeMenus()
   {
-    segment.Add(new DebugMenu());
-    segment.Add(new SettingsMenu());
+    MainDisplay.Add(new DebugMenu());
+
+    MainDisplay.Add(new SettingsMenu());
+
+    MainDisplay.Add(new ManualChartViewer());
+    RightDisplay.Add(new POIBrowser());
   }
 
   private void InitializeDependencies()
@@ -124,6 +143,7 @@ public partial class GameBase : Game
     Ecam = new EcamManager();
     EcamMenuSelector = new MenuSelector();
     NavigationManager = new NavigationManager();
+    ManualChartsManager = new ManualChartsManager();
 
     DependencyContainer.Cache(Resources);
 
@@ -133,10 +153,12 @@ public partial class GameBase : Game
     DependencyContainer.Cache(Ecam);
     DependencyContainer.Cache(EcamMenuSelector);
     DependencyContainer.Cache(NavigationManager);
+    DependencyContainer.Cache(ManualChartsManager);
 
     DependencyContainer.Inject(StarBridger);
     DependencyContainer.Inject(Theme);
     DependencyContainer.Inject(NavigationManager);
+    DependencyContainer.Inject(ManualChartsManager);
   }
 
   protected override void Update()
@@ -159,20 +181,23 @@ public partial class GameBase : Game
 
     StorageBackedResourceStore storage = new(Storage);
     Resources.AddStore(storage);
-
     Resources.AddStore(new DllResourceStore(typeof(GameResources).Assembly));
     Resources.AddStore(new OnlineStore());
 
-    IResourceStore<TextureUpload> textureLoaderStore = Host.CreateTextureLoaderStore(storage);
+    IResourceStore<TextureUpload> textureLoaderStore = Host.CreateTextureLoaderStore(Resources);
 
-    Textures.AddStore(new LargeTextureStore(Host.Renderer, textureLoaderStore));
     Textures.AddStore(new TextureStore(Host.Renderer, textureLoaderStore));
 
+    LargeTextureStore largeTextures = new(Host.Renderer, textureLoaderStore, manualMipmaps:false);
+    DependencyContainer.Cache(largeTextures);
 
     FontStore scaleAdjustedFontStore = new(null, null, 200);
     Fonts.AddStore(scaleAdjustedFontStore);
 
-    // AddFont(Resources, @"Fonts/Varela/Varela", scaleAdjustedFontStore);
+    AddFont(Resources, @"Fonts/Nunito/Black/Nunito_Black", scaleAdjustedFontStore);
+    AddFont(Resources, @"Fonts/Nunito/Bold/Nunito_Bold", scaleAdjustedFontStore);
+    AddFont(Resources, @"Fonts/Nunito/Regular/Nunito_Regular", scaleAdjustedFontStore);
+    AddFont(Resources, @"Fonts/Nunito/Light/Nunito_Light", scaleAdjustedFontStore);
   }
 
   protected override bool OnKeyDown(KeyDownEvent e)
@@ -182,7 +207,7 @@ public partial class GameBase : Game
     switch (e.Key)
     {
       case osuTK.Input.Key.F12:
-        Ecam.ForcedMenu = Ecam.ForcedMenu == null ? Ecam.GetMenu(nameof(DebugMenu)) : null;
+        Ecam.ForcedMenu = Ecam.ForcedMenu == Ecam.GetMenu(nameof(DebugMenu)) ? null : Ecam.GetMenu(nameof(DebugMenu));
         return true;
     }
 

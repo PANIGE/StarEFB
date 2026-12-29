@@ -1,12 +1,7 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Shapes;
+﻿using osu.Framework.Graphics.Shapes;
 using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.System;
 using StarEFB.App.Skinning;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace StarEFB.App.UI.Components.Base;
 

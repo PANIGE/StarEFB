@@ -1,13 +1,10 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Threading;
+﻿using osu.Framework.Threading;
 using StarBridger.Contracts.Telemetry.Game.v2;
 using StarEFB.App.Enums.Skinning;
 using StarEFB.App.Utils;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace StarEFB.App.Managers;
+namespace StarEFB.App.Managers.System;
 
 public partial class ThemeManager : IDependencyInjectionCandidate
 {

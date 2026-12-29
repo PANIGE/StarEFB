@@ -1,16 +1,12 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Extensions.Color4Extensions;
-using osu.Framework.Graphics;
+﻿using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.UserInterface;
-using osu.Framework.Input;
 using osu.Framework.Input.Events;
 using osu.Framework.Localisation;
-using osuTK;
 using osuTK.Graphics;
 using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.System;
 using StarEFB.App.Skinning;
 using StarEFB.App.Utils;
 using System;
@@ -113,12 +109,15 @@ public partial class SkinnableTextBox : BasicTextBox
 
   protected override Drawable GetDrawableCharacter(char c)
   {
-    return new FallingDownContainer
+    /*return new FallingDownContainer
     {
       AutoSizeAxes = Axes.Both,
       Child = new SpriteText
       { Text = c.ToString(), Font = new FontUsage("Varela", Height * 0.5f) }
-    };
+    };*/
+
+    return new SpriteText
+    { Text = c.ToString(), Font = new FontUsage("Varela", Height * 0.5f) };
   }
 
   protected override void OnUserTextAdded(string added)

@@ -3,12 +3,14 @@
 		<TargetFramework>net11.0</TargetFramework>
 	</PropertyGroup>
 	<ItemGroup>
+	  <Folder Include="Shaders\" />
 	  <Folder Include="Properties\" />
 	</ItemGroup>
 	<ItemGroup>
 		<EmbeddedResource Include="Files\**\*" />
-		<!--<EmbeddedResource Include="Fonts\**\*" />
-		<EmbeddedResource Include="Samples\**\*" /> -->
+		<EmbeddedResource Include="Fonts\**\*" />
+		<!--<EmbeddedResource Include="Samples\**\*" /> -->
+		<EmbeddedResource Include="Shaders\**\*" />
 		<EmbeddedResource Include="Textures\**\*" />
 	</ItemGroup>
 </Project>

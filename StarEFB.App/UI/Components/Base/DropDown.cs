@@ -1,16 +1,12 @@
-using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Configuration;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Input.Events;
 using osu.Framework.Localisation;
-using osuTK;
 using StarEFB.App.Constants;
 using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.System;
 using StarEFB.App.Skinning;
 using StarEFB.App.Utils;
 using System;
@@ -149,7 +145,7 @@ public partial class DropDown<T> : SkinnableDrawable
     {
       Y = 2.5f,
       Text = Items.First(s => Equal(s.Value, Selected)).Key,
-      Font = FontConstants.DefaultFont.With(size: HeaderHeight * 0.5f),
+      Font = FontConstants.Default.With(size: HeaderHeight * 0.5f),
       Margin = new MarginPadding { Horizontal = 5 },
     });
 
@@ -264,7 +260,7 @@ public partial class DropDown<T> : SkinnableDrawable
         Text = item.Key,
         Anchor = Anchor.CentreLeft,
         Origin = Anchor.CentreLeft,
-        Font = FontConstants.DefaultFont.With(size: HeaderHeight * 0.45f),
+        Font = FontConstants.Default.With(size: HeaderHeight * 0.45f),
         X = 12,
       };
 

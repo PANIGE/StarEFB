@@ -1,16 +1,12 @@
 using osu.Framework.Bindables;
-using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.UserInterface;
 using osu.Framework.Input.Events;
 using osu.Framework.Localisation;
-using osuTK;
-using osuTK.Input;
 using StarEFB.App.Constants;
 using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.System;
 using StarEFB.App.Skinning;
 using StarEFB.App.Utils;
 
@@ -78,7 +74,7 @@ public partial class SkinnableCheckbox : SkinnableDrawable, IHasCurrentValue<boo
 
     _label = new SpriteText
     {
-      Font = FontConstants.DefaultFont.With(size: 18),
+      Font = FontConstants.Default.With(size: 18),
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,
       X = 34,

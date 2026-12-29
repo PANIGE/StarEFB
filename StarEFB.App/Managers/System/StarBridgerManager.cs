@@ -1,5 +1,4 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Threading;
+﻿using osu.Framework.Threading;
 using StarBridger.Contracts.Enums;
 using StarBridger.Telemetry;
 using StarEFB.App.Enums.System;
@@ -8,7 +7,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace StarEFB.App.Managers;
+namespace StarEFB.App.Managers.System;
 
 public partial class StarBridgerManager : IDependencyInjectionCandidate
 {

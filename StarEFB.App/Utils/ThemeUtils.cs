@@ -1,9 +1,6 @@
-﻿using osu.Framework.Graphics;
-using osu.Framework.Graphics.Colour;
-using osu.Framework.Graphics.Containers;
+﻿using osu.Framework.Graphics.Colour;
 using StarEFB.App.Enums.Skinning;
 using StarEFB.App.Skinning;
-using System;
 
 namespace StarEFB.App.Utils;
 

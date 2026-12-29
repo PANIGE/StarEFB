@@ -19,4 +19,8 @@
     <Project Path="StarEFB.Android/StarEFB.Android.csproj" />
     <Project Path="StarEFB.iOS/StarEFB.iOS.csproj" />
   </Folder>
+  <Folder Name="/Solution Files/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+  </Folder>
 </Solution>

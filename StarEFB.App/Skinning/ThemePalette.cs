@@ -1,11 +1,6 @@
-﻿using osu.Framework.Graphics;
-using osuTK.Graphics;
-using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+﻿using StarEFB.App.Enums.Skinning;
 using StarEFB.App.Skinning.Generic;
-using StarEFB.App.Utils;
 using System;
-using System.Threading;
 
 namespace StarEFB.App.Skinning;
 

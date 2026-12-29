@@ -1,5 +1,4 @@
-﻿using osu.Framework.Allocation;
-using osu.Framework.Configuration;
+﻿using osu.Framework.Configuration;
 using osu.Framework.Platform;
 using StarEFB.App.Enums.Skinning;
 using StarEFB.App.Enums.System;

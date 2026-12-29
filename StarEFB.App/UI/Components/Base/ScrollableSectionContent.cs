@@ -1,14 +1,9 @@
-﻿using osu.Framework.Graphics;
-using osu.Framework.Graphics.Containers;
-using osu.Framework.Graphics.Shapes;
+﻿using osu.Framework.Graphics.Shapes;
 using osu.Framework.Input.Events;
-using osuTK;
 using StarEFB.App.Enums.Skinning;
-using StarEFB.App.Managers;
+using StarEFB.App.Managers.System;
 using StarEFB.App.Skinning;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace StarEFB.App.UI.Components.Base;
 
