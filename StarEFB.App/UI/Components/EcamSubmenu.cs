@@ -14,6 +14,7 @@ public abstract partial class EcamSubmenu<T> : SkinnableDrawable where T : EcamM
   public EcamSubmenu()
   {
     RelativeSizeAxes = Axes.Both;
+    AlwaysPresent = true;
   }
 
   protected override void Update()

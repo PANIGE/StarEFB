@@ -26,7 +26,7 @@ public partial class HierarchyHeader : Segment
   {
     ActionButton backbutton = new()
     {
-      Icon = FontAwesome.Solid.ChevronLeft,
+      Icon = Phosphor.Duotone.CaretLeft,
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,
       X = 2.5f,

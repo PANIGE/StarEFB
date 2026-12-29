@@ -19,6 +19,7 @@ public partial class MenuSelectorButton : SkinnableDrawable
   public string MenuID { get; set; }
   private bool _active = false;
   private bool _wasActive = false;
+  private PhosphorIcon? _icon;
 
   private bool _forced = false;
   private bool _wasForced = false;
@@ -72,7 +73,7 @@ public partial class MenuSelectorButton : SkinnableDrawable
 
     if (Icon != null)
     {
-      SpriteIcon icon = new()
+      _icon = new PhosphorIcon
       {
         Icon = Icon.Value,
         Size = new Vector2(20, 20),
@@ -80,7 +81,7 @@ public partial class MenuSelectorButton : SkinnableDrawable
         Anchor = Anchor.CentreLeft,
         Origin = Anchor.CentreLeft
       };
-      AddInternal(icon);
+      AddInternal(_icon);
       x += 25;
     }
 
@@ -110,6 +111,9 @@ public partial class MenuSelectorButton : SkinnableDrawable
 
     if (_active != _wasActive)
     {
+      if (_icon != null && Icon != null)
+        _icon.Icon = _active ? Icon.Value.With(weight: "Fill") : Icon.Value;
+
       if (_active)
         OnEnable();
       else

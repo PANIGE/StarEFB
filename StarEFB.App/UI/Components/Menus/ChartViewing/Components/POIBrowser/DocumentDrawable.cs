@@ -32,7 +32,7 @@ public partial class DocumentDrawable : Segment
   [Resolved]
   private NavigationManager Navigation { get; set; }
 
-  private readonly SpriteIcon _icon = new()
+  private readonly PhosphorIcon _icon = new()
   {
     Anchor = Anchor.CentreLeft,
     Origin = Anchor.CentreLeft,
@@ -61,6 +61,8 @@ public partial class DocumentDrawable : Segment
     Width = 0.33f
   };
 
+  private bool _wasActive;
+
   public DocumentDrawable(NavigationNode node)
   {
     Node = node ?? throw new ArgumentNullException(nameof(node));
@@ -80,7 +82,7 @@ public partial class DocumentDrawable : Segment
 
     bool hasChildren = Navigation.Database.GetChildren(Node.Id).Any();
 
-    var types = Navigation.Database.GetAvailableDocumentTypes(Node.Id).ToArray();
+    DocumentType[] types = Navigation.Database.GetAvailableDocumentTypes(Node.Id).ToArray();
     const float badgeWidth = 30;
     const float badgeHeight = 16;
     const float badgeGap = 3;
@@ -117,8 +119,8 @@ public partial class DocumentDrawable : Segment
         Masking = true,
         Width = badgeWidth,
         Height = badgeHeight,
-        X = 35 + (i % columns) * (badgeWidth + badgeGap),
-        Y = 28 + (i / columns) * (badgeHeight + badgeGap),
+        X = 35 + i % columns * (badgeWidth + badgeGap),
+        Y = 28 + i / columns * (badgeHeight + badgeGap),
         Children = [new Box
         {
           RelativeSizeAxes = Axes.Both,
@@ -156,7 +158,7 @@ public partial class DocumentDrawable : Segment
     {
       ActionButton subMenu = new()
       {
-        Icon = FontAwesome.Solid.ChevronRight,
+        Icon = Phosphor.Duotone.CaretRight,
         Anchor = Anchor.CentreRight,
         Origin = Anchor.CentreRight,
         X = -5,
@@ -184,15 +186,15 @@ public partial class DocumentDrawable : Segment
   {
     return Node is NavigationFolder folder ? folder.FolderType switch
     {
-      FolderType.System => FontAwesome.Solid.Sun,
-      FolderType.Planet => FontAwesome.Solid.Globe,
-      FolderType.Moon => FontAwesome.Solid.Moon,
-      FolderType.Planetoid => FontAwesome.Solid.Circle,
-      FolderType.LagrangePoint => FontAwesome.Solid.Crosshairs,
-      FolderType.Group => FontAwesome.Solid.Folder,
-      FolderType.Reference => FontAwesome.Solid.BookOpen,
-      _ => FontAwesome.Solid.Folder,
-    } : FontAwesome.Solid.BookOpen;
+      FolderType.System => Phosphor.Duotone.Sun,
+      FolderType.Planet => Phosphor.Duotone.Planet,
+      FolderType.Moon => Phosphor.Duotone.Moon,
+      FolderType.Planetoid => Phosphor.Duotone.Sphere,
+      FolderType.LagrangePoint => Phosphor.Duotone.Crosshair,
+      FolderType.Group => Phosphor.Duotone.FolderSimple,
+      FolderType.Reference => Phosphor.Duotone.BookOpenText,
+      _ => Phosphor.Duotone.Folder,
+    } : Phosphor.Duotone.BookOpen;
   }
 
   protected override bool OnHover(HoverEvent e)
@@ -219,6 +221,13 @@ public partial class DocumentDrawable : Segment
   {
     base.Update();
 
-    _activeBox.Alpha = StringComparer.OrdinalIgnoreCase.Equals(Manager.CurrentDocument.Value?.OwnerId, Node.Id) ? 0.3f : 0;
+    bool isActive = StringComparer.OrdinalIgnoreCase.Equals(Manager.CurrentDocument.Value?.OwnerId, Node.Id);
+    _activeBox.Alpha = isActive ? 0.3f : 0;
+
+    if (isActive != _wasActive)
+    {
+      _icon.Icon = isActive ? GetIcon().With(weight: "Fill") : GetIcon();
+      _wasActive = isActive;
+    }
   }
 }

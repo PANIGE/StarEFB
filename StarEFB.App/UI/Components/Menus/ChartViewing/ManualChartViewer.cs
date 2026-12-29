@@ -72,7 +72,7 @@ public partial class ManualChartViewer : EcamMenu
 
   protected override MenuSelectorButton SelectorButton { get; } = new ()
   {
-    Icon = FontAwesome.Solid.Globe,
+    Icon = Phosphor.Duotone.Globe,
     Text = ChartsStrings.Charts,
   };
 
@@ -128,7 +128,7 @@ public partial class ManualChartViewer : EcamMenu
 
     ActionButton previousPageButton = new()
     {
-      Icon = FontAwesome.Solid.ArrowLeft,
+      Icon = Phosphor.Duotone.ArrowLeft,
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,
     };
@@ -157,7 +157,7 @@ public partial class ManualChartViewer : EcamMenu
 
     ActionButton nextPageButton = new()
     {
-      Icon = FontAwesome.Solid.ArrowRight,
+      Icon = Phosphor.Duotone.ArrowRight,
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,
     };
@@ -224,35 +224,35 @@ public partial class ManualChartViewer : EcamMenu
 
     ActionButton zoomIn = new()
     {
-      Icon = FontAwesome.Solid.SearchPlus,
+      Icon = Phosphor.Duotone.MagnifyingGlassPlus,
     };
 
     zoomIn.Action += () => DocumentContainer.Scale = new Vector2(Math.Clamp(DocumentContainer.Scale.X + ZOOM_STEP, MIN_ZOOM, MAX_ZOOM));
 
     ActionButton zoomOut = new()
     {
-      Icon = FontAwesome.Solid.SearchMinus,
+      Icon = Phosphor.Duotone.MagnifyingGlassMinus,
     };
 
     zoomOut.Action += () => DocumentContainer.Scale = new Vector2(Math.Clamp(DocumentContainer.Scale.X - ZOOM_STEP, MIN_ZOOM, MAX_ZOOM));
 
     ActionButton rotateLeft = new()
     {
-      Icon = FontAwesome.Solid.Undo,
+      Icon = Phosphor.Duotone.ArrowCounterClockwise,
     };
 
     rotateLeft.Action += () => DocumentContainer.Rotation -= ROTATION_STEP;
 
     ActionButton rotateRight = new()
     {
-      Icon = FontAwesome.Solid.Redo,
+      Icon = Phosphor.Duotone.ArrowClockwise,
     };
 
     rotateRight.Action += () => DocumentContainer.Rotation += ROTATION_STEP;
 
     ActionButton fitInView = new()
     {
-      Icon = FontAwesome.Solid.Expand,
+      Icon = Phosphor.Duotone.ArrowsOut,
     };
 
     fitInView.Action += () =>
@@ -264,7 +264,7 @@ public partial class ManualChartViewer : EcamMenu
 
     ToggleButton lightsOn = new()
     {
-      Icon = FontAwesome.Solid.Lightbulb,
+      Icon = Phosphor.Duotone.Lightbulb,
     };
 
     lightsOn.OnLoadComplete += _ => lightsOn.Current.Value = !_inverted;

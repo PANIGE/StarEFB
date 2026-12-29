@@ -153,7 +153,7 @@ public partial class DropDown<T> : SkinnableDrawable
 
     Header.Add(Caret = new SpriteIcon
     {
-      Icon = FontAwesome.Solid.CaretLeft,
+      Icon = Phosphor.Regular.CaretLeft,
       Size = new Vector2(HeaderHeight * 0.3f),
       Anchor = Anchor.CentreRight,
       Origin = Anchor.Centre,

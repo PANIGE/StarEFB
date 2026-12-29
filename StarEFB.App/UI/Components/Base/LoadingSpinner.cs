@@ -1,5 +1,6 @@
 ﻿using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
+using StarEFB.App.Constants;
 using StarEFB.App.Enums.Skinning;
 using StarEFB.App.Utils;
 
@@ -9,7 +10,7 @@ public partial class LoadingSpinner : SkinnableDrawable
 {
   private readonly SpriteIcon _bottomicon = new()
   {
-    Icon = FontAwesome.Solid.CircleNotch,
+    Icon = Phosphor.Regular.CircleNotch,
     RelativeSizeAxes = Axes.Both,
     Depth = 1,
     Alpha = 0.3f,
@@ -18,7 +19,7 @@ public partial class LoadingSpinner : SkinnableDrawable
   };
   private readonly SpriteIcon _topIcon = new()
   {
-    Icon = FontAwesome.Solid.Spinner,
+    Icon = Phosphor.Regular.Spinner,
     RelativeSizeAxes = Axes.Both,
     Depth = 1,
     Size = new osuTK.Vector2(0.7f),

@@ -62,9 +62,9 @@ public partial class ToggleButton : SkinnableDrawable
   private void Load()
   {
 
-    SpriteIcon icon = new()
+    PhosphorIcon icon = new()
     {
-      Icon = Icon,
+      Icon = Icon.FontName == "Phosphor-Duotone" ? Icon : Icon.With(weight: "Bold"),
       Size = new Vector2(20, 20),
       Margin = new MarginPadding(5f),
       Anchor = Anchor.CentreLeft,
@@ -95,6 +95,9 @@ public partial class ToggleButton : SkinnableDrawable
 
     Current.BindValueChanged(e =>
     {
+      icon.Icon = e.NewValue ? Icon.With(weight: "Fill")
+        : Icon.FontName == "Phosphor-Duotone" ? Icon : Icon.With(weight: "Bold");
+
       if (e.NewValue)
         OnEnable();
       else

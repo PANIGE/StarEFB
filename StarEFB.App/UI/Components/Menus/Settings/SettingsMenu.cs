@@ -20,7 +20,7 @@ internal partial class SettingsMenu : EcamMenu
 
   protected override MenuSelectorButton SelectorButton { get; } = new()
   {
-    Icon = FontAwesome.Solid.Cog,
+    Icon = Phosphor.Regular.GearSix,
   };
 
   private FillFlowContainer _content = null!;

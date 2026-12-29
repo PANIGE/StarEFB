@@ -198,6 +198,13 @@ public partial class GameBase : Game
     AddFont(Resources, @"Fonts/Nunito/Bold/Nunito_Bold", scaleAdjustedFontStore);
     AddFont(Resources, @"Fonts/Nunito/Regular/Nunito_Regular", scaleAdjustedFontStore);
     AddFont(Resources, @"Fonts/Nunito/Light/Nunito_Light", scaleAdjustedFontStore);
+
+    AddFont(Resources, "Fonts/Phosphor/regular/Phosphor", scaleAdjustedFontStore);
+    AddFont(Resources, "Fonts/Phosphor/thin/Phosphor-Thin", scaleAdjustedFontStore);
+    AddFont(Resources, "Fonts/Phosphor/light/Phosphor-Light", scaleAdjustedFontStore);
+    AddFont(Resources, "Fonts/Phosphor/bold/Phosphor-Bold", scaleAdjustedFontStore);
+    AddFont(Resources, "Fonts/Phosphor/fill/Phosphor-Fill", scaleAdjustedFontStore);
+    AddFont(Resources, "Fonts/Phosphor/duotone/Phosphor-Duotone", scaleAdjustedFontStore);
   }
 
   protected override bool OnKeyDown(KeyDownEvent e)

@@ -60,15 +60,28 @@ public partial class ActionButton : SkinnableDrawable
   [BackgroundDependencyLoader]
   private void Load()
   {
-    SpriteIcon icon = new()
+    if (Icon.FontName == "Phosphor-Duotone")
     {
-      Icon = Icon,
-      Size = new Vector2(20, 20),
-      Margin = new MarginPadding(5f),
-      Anchor = Anchor.CentreLeft,
-      Origin = Anchor.CentreLeft
-    };
-    AddInternal(icon);
+      AddInternal(new PhosphorIcon
+      {
+        Icon = Icon,
+        Size = new Vector2(20, 20),
+        Margin = new MarginPadding(5f),
+        Anchor = Anchor.CentreLeft,
+        Origin = Anchor.CentreLeft
+      });
+    }
+    else
+    {
+      AddInternal(new SpriteIcon
+      {
+        Icon = Icon.FontName == "Phosphor" ? Icon.With(weight: "Bold") : Icon,
+        Size = new Vector2(20, 20),
+        Margin = new MarginPadding(5f),
+        Anchor = Anchor.CentreLeft,
+        Origin = Anchor.CentreLeft
+      });
+    }
 
     if (Text != null)
     {

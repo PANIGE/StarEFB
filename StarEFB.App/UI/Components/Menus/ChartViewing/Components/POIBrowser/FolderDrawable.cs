@@ -20,7 +20,7 @@ public partial class FolderDrawable : Segment
 
   public event Action Clicked;
 
-  private readonly SpriteIcon _icon = new()
+  private readonly PhosphorIcon _icon = new()
   {
     Anchor = Anchor.CentreLeft,
     Origin = Anchor.CentreLeft,
@@ -28,9 +28,9 @@ public partial class FolderDrawable : Segment
     X = 5,
   };
 
-  private readonly SpriteIcon _next = new()
+  private readonly PhosphorIcon _next = new()
   {
-    Icon = FontAwesome.Solid.ChevronRight,
+    Icon = Phosphor.Duotone.CaretRight,
     Anchor = Anchor.CentreRight,
     Origin = Anchor.CentreRight,
     Size = new Vector2(20),
@@ -83,14 +83,14 @@ public partial class FolderDrawable : Segment
   {
     return _folder.FolderType switch
     {
-      FolderType.System => FontAwesome.Solid.Sun,
-      FolderType.Planet => FontAwesome.Solid.Globe,
-      FolderType.Moon => FontAwesome.Solid.Moon,
-      FolderType.Planetoid => FontAwesome.Solid.Circle,
-      FolderType.LagrangePoint => FontAwesome.Solid.Crosshairs,
-      FolderType.Group => FontAwesome.Solid.Folder,
-      FolderType.Reference => FontAwesome.Solid.BookOpen,
-      _ => throw new NotImplementedException(),
+      FolderType.System => Phosphor.Duotone.Sun,
+      FolderType.Planet => Phosphor.Duotone.Planet,
+      FolderType.Moon => Phosphor.Duotone.Moon,
+      FolderType.Planetoid => Phosphor.Duotone.Sphere,
+      FolderType.LagrangePoint => Phosphor.Duotone.Crosshair,
+      FolderType.Group => Phosphor.Duotone.FolderSimple,
+      FolderType.Reference => Phosphor.Duotone.BookOpenText,
+      _ => Phosphor.Duotone.Folder,
     };
   }
 

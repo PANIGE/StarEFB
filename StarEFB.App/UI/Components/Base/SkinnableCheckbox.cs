@@ -65,7 +65,7 @@ public partial class SkinnableCheckbox : SkinnableDrawable, IHasCurrentValue<boo
 
     _indicator.Add(_check = new SpriteIcon
     {
-      Icon = FontAwesome.Solid.Check,
+      Icon = Phosphor.Fill.Check,
       Size = new Vector2(14),
       Anchor = Anchor.Centre,
       Origin = Anchor.Centre,

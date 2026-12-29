@@ -107,10 +107,10 @@ public partial class StatusBar : SkinnableDrawable
       ThemePalette palette = CurrentTheme.GetPalette();
       return status switch
       {
-        StarCitizenConnectionStatus.Disconnected => FontAwesome.Solid.Plug,
-        StarCitizenConnectionStatus.Connecting => FontAwesome.Solid.Link,
-        StarCitizenConnectionStatus.Connected => FontAwesome.Solid.Wifi,
-        StarCitizenConnectionStatus.Reconnecting => FontAwesome.Solid.Unlink,
+        StarCitizenConnectionStatus.Disconnected => Phosphor.Regular.Plug,
+        StarCitizenConnectionStatus.Connecting => Phosphor.Regular.Link,
+        StarCitizenConnectionStatus.Connected => Phosphor.Regular.Broadcast,
+        StarCitizenConnectionStatus.Reconnecting => Phosphor.Regular.LinkBreak,
         _ => throw new System.NotImplementedException(),
       };
     }
@@ -136,7 +136,7 @@ public partial class StatusBar : SkinnableDrawable
       Anchor = Anchor.CentreLeft,
       Origin = Anchor.CentreLeft,
       Colour = Colour4.Gray,
-      Icon = FontAwesome.Solid.QuestionCircle
+      Icon = Phosphor.Regular.Question
     };
 
     container.Add(indicationMarker);
@@ -218,13 +218,13 @@ public partial class StatusBar : SkinnableDrawable
     string getElapsedTime()
     {
       TimeSpan ts = stopwatch.Elapsed;
-      return $" {(int) ts.TotalHours:00}:{ts.Minutes:00}:{ts.Seconds:00}.{ts.Milliseconds:000}";
+      return $"{(int) ts.TotalHours:00}:{ts.Minutes:00}:{ts.Seconds:00}.{ts.Milliseconds:000}";
     }
 
-    SpriteText icon = new()
+    PhosphorIcon icon = new()
     {
-      Text = FontAwesome.Solid.Stopwatch.Icon.ToString(),
-      Font = new FontUsage(FontAwesome.Solid.Stopwatch.Family, size: FONT_SIZE),
+      Icon = Phosphor.Regular.Clock,
+      Size = new Vector2(FONT_SIZE)
     };
 
     SpriteText runtime = new()
@@ -235,16 +235,18 @@ public partial class StatusBar : SkinnableDrawable
 
     runtime.OnUpdate += _ => runtime.Text = getElapsedTime();
 
-    TextFlowContainer textFlow = new()
+    FillFlowContainer textFlow = new()
     {
+      Direction = FillDirection.Horizontal,
       AutoSizeAxes = Axes.Both,
       Anchor = Anchor.Centre,
       Origin = Anchor.Centre,
-      Margin = new MarginPadding(Height * 0.2f)
+      Margin = new MarginPadding(Height * 0.2f),
+      Spacing = new Vector2(5,0)
     };
 
-    textFlow.AddText(icon);
-    textFlow.AddText(runtime);
+    textFlow.Add(icon);
+    textFlow.Add(runtime);
 
     container.Add(textFlow);
     container.Add(bg);

@@ -1,4 +1,5 @@
 using osu.Framework.Graphics.Sprites;
+using StarEFB.App.Constants;
 using StarEFB.Navigation.Enum;
 using StarEFB.Navigation.Models;
 
@@ -10,25 +11,24 @@ public partial class POIDrawable : DocumentDrawable
 
   protected override IconUsage GetIcon()
   {
-    return ((PointOfInterest)Node).PoiType switch
+    return ((PointOfInterest) Node).PoiType switch
     {
-      PoiType.Station => FontAwesome.Solid.Satellite,
-      PoiType.LandingZone => FontAwesome.Solid.PlaneArrival,
-      PoiType.Outpost => FontAwesome.Solid.Home,
-      PoiType.District => FontAwesome.Solid.Building,
-      PoiType.Settlement => FontAwesome.Solid.City,
-      PoiType.DistributionCentre => FontAwesome.Solid.Warehouse,
-      PoiType.UndergroundFacility => FontAwesome.Solid.Dungeon,
-      PoiType.ForwardOperatingBase => FontAwesome.Solid.ShieldAlt,
-      PoiType.FacilityComplex => FontAwesome.Solid.Industry,
-      PoiType.FacilityFamily => FontAwesome.Solid.Cubes,
-      PoiType.Facility => FontAwesome.Solid.Building,
-      PoiType.Gateway => FontAwesome.Solid.Rocket,
-      PoiType.Shelter => FontAwesome.Solid.Campground,
-      PoiType.Lab => FontAwesome.Solid.Flask,
+      PoiType.Station => Phosphor.Duotone.Broadcast,
+      PoiType.LandingZone => Phosphor.Duotone.AirplaneLanding,
+      PoiType.Outpost => Phosphor.Duotone.HouseLine,
+      PoiType.District => Phosphor.Duotone.Buildings,
+      PoiType.Settlement => Phosphor.Duotone.City,
+      PoiType.DistributionCentre => Phosphor.Duotone.Warehouse,
+      PoiType.UndergroundFacility => Phosphor.Duotone.Stairs,
+      PoiType.ForwardOperatingBase => Phosphor.Duotone.ShieldChevron,
+      PoiType.FacilityComplex => Phosphor.Duotone.Factory,
+      PoiType.FacilityFamily => Phosphor.Duotone.CirclesThreePlus,
+      PoiType.Facility => Phosphor.Duotone.BuildingOffice,
+      PoiType.Gateway => Phosphor.Duotone.RocketLaunch,
+      PoiType.Shelter => Phosphor.Duotone.Tent,
+      PoiType.Lab => Phosphor.Duotone.Flask,
 
-      _ => FontAwesome.Solid.MapMarkerAlt
+      _ => Phosphor.Duotone.MapPin
     };
   }
-
 }
