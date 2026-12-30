@@ -16,7 +16,7 @@ public partial class Segment<T> : SkinnableDrawable where T : Drawable
     RelativeSizeAxes = Axes.Both,
     Depth = 0
   };
-  private Box BackgroundBox { get; } = new Box
+  protected Box BackgroundBox { get; } = new Box
   {
     Name = nameof(BackgroundBox),
     RelativeSizeAxes = Axes.Both,

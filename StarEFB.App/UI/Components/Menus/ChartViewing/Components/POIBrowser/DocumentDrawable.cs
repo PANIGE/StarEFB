@@ -118,6 +118,7 @@ public partial class DocumentDrawable : Segment
       {
         Masking = true,
         Width = badgeWidth,
+        BorderColour = Colour4.White,
         Height = badgeHeight,
         X = 35 + i % columns * (badgeWidth + badgeGap),
         Y = 28 + i / columns * (badgeHeight + badgeGap),
@@ -139,17 +140,7 @@ public partial class DocumentDrawable : Segment
       AddSkinningAction(s => badgeContainer.TransformBorderThicknessTo(s.GetPalette().BorderThickness, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out));
       AddSkinningAction(s => badgeContainer.TransformCornerExponentTo(s.GetPalette().CornerExponent, ThemeManager.THEME_UPDATE_TRANSITION, Easing.Out));
 
-      badgeContainer.Colour = type switch
-      {
-        DocumentType.LZC => Colour4.FromHex("#10B981"), // Emerald Green - Safe landing / Go
-        DocumentType.TAC => Colour4.FromHex("#0EA5E9"), // Sky Blue - Airspace / Navigation
-        DocumentType.IAP => Colour4.FromHex("#8B5CF6"), // Violet - Technical instrument procedures
-        DocumentType.NFZ => Colour4.FromHex("#EF4444"), // Crimson Red - Danger / Restricted
-        DocumentType.CDF => Colour4.FromHex("#F59E0B"), // Amber Gold - Caution / Civilian zones
-        DocumentType.GSC => Colour4.FromHex("#14B8A6"), // Teal - Infrastructure / Ground objects
-        DocumentType.DOC => Colour4.FromHex("#64748B"), // Slate Grey - Neutral reference material
-        _ => Colour4.FromHex("#64748B"),
-      };
+      badgeContainer.Colour = ChartUtils.GetBadgeColor(type);
 
       Add(badgeContainer);
     }

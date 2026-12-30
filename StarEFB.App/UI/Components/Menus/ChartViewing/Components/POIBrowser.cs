@@ -5,6 +5,7 @@ using StarEFB.App.UI.Components.Base;
 using StarEFB.App.UI.Components.Menus.ChartViewing.Components.POIBrowser;
 using StarEFB.App.Utils;
 using StarEFB.Navigation;
+using StarEFB.Navigation.Enum;
 using StarEFB.Navigation.Models;
 using System;
 using System.Collections.Generic;
@@ -98,8 +99,10 @@ public partial class POIBrowser : EcamSubmenu<ManualChartViewer>
 
   private IEnumerable<Drawable> GenerateDrawables()
   {
-    foreach (NavigationNode node in
-        Database.GetChildren(CurrentNode?.Id))
+    foreach (NavigationNode node in Database
+      .GetChildren(CurrentNode?.Id)
+      .OrderBy(GetNavigationPriority)
+      .ThenBy(node => node.Name, StringComparer.OrdinalIgnoreCase))
     {
       switch (node)
       {
@@ -160,5 +163,35 @@ public partial class POIBrowser : EcamSubmenu<ManualChartViewer>
       return Database.Roots;
 
     return Database.GetChildren(CurrentNode.Id);
+  }
+
+  private static int GetNavigationPriority(NavigationNode node)
+  {
+    return node switch
+    {
+      NavigationFolder folder =>
+          folder.FolderType == FolderType.Reference ? 150 : 0,
+
+      PointOfInterest poi => poi.PoiType switch
+      {
+        PoiType.LandingZone => 10,
+        PoiType.Station => 20,
+        PoiType.District => 30,
+        PoiType.DistributionCentre => 40,
+        PoiType.Outpost => 50,
+        PoiType.Settlement => 60,
+        PoiType.Gateway => 70,
+        PoiType.FacilityComplex => 80,
+        PoiType.FacilityFamily => 90,
+        PoiType.Facility => 100,
+        PoiType.UndergroundFacility => 110,
+        PoiType.ForwardOperatingBase => 120,
+        PoiType.Lab => 130,
+        PoiType.Shelter => 140,
+        _ => 999
+      },
+
+      _ => 999
+    };
   }
 }

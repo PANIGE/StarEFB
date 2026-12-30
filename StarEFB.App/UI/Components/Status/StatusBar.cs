@@ -162,11 +162,11 @@ public partial class StatusBar : SkinnableDrawable
       indicationText.Text = getStatus(status);
     }
 
-    Manager.Client.Connection.Subscribe(sub =>
+    Manager.Client.Connection.Subscribe(sub => Schedule(() =>
     {
       status = sub?.Status ?? StarCitizenConnectionStatus.Disconnected;
       setStatus();
-    }, SubscriberGUID);
+    }), SubscriberGUID);
 
     AddSkinningAction(_ => setStatus());
 
@@ -191,7 +191,13 @@ public partial class StatusBar : SkinnableDrawable
 
     container.Add(indicationText);
 
-    Manager.Client.Actor.Subscribe(actor => indicationText.Text = actor.State?.Location?.Hierarchy.LastOrDefault()?.DisplayName ?? GlobalStrings.Unknown, SubscriberGUID);
+    Manager.Client.Actor.Subscribe(actor =>
+    {
+      string location = actor.State?.Location?
+          .Hierarchy.LastOrDefault()?.DisplayName;
+
+      Schedule(() => indicationText.Text = location ?? GlobalStrings.Unknown);
+    }, SubscriberGUID);
     AddSkinningAction(theme => indicationText.Colour = theme.GetPalette().Text);
 
     return container;
@@ -298,7 +304,7 @@ public partial class StatusBar : SkinnableDrawable
     container.Add(indicationText);
     LocalisableString lastKnown = GlobalStrings.Unknown;
 
-    Manager.Client.Vehicle.Subscribe(vehicle =>
+    Manager.Client.Vehicle.Subscribe(vehicle => Schedule(() =>
     {
       if (vehicle != null && !string.IsNullOrWhiteSpace(vehicle.Name))
       {
@@ -311,7 +317,7 @@ public partial class StatusBar : SkinnableDrawable
         indicationText.Text = lastKnown;
         indicationText.Alpha = 0.6f;
       }
-    }, SubscriberGUID);
+    }), SubscriberGUID);
     AddSkinningAction(theme => indicationText.Colour = theme.GetPalette().TextMuted);
 
     return container;

@@ -1,5 +1,6 @@
 using osu.Framework.Graphics.Sprites;
 using StarEFB.App.Constants;
+using StarEFB.App.Utils;
 using StarEFB.Navigation.Enum;
 using StarEFB.Navigation.Models;
 
@@ -11,24 +12,8 @@ public partial class POIDrawable : DocumentDrawable
 
   protected override IconUsage GetIcon()
   {
-    return ((PointOfInterest) Node).PoiType switch
-    {
-      PoiType.Station => Phosphor.Duotone.Broadcast,
-      PoiType.LandingZone => Phosphor.Duotone.AirplaneLanding,
-      PoiType.Outpost => Phosphor.Duotone.HouseLine,
-      PoiType.District => Phosphor.Duotone.Buildings,
-      PoiType.Settlement => Phosphor.Duotone.City,
-      PoiType.DistributionCentre => Phosphor.Duotone.Warehouse,
-      PoiType.UndergroundFacility => Phosphor.Duotone.Stairs,
-      PoiType.ForwardOperatingBase => Phosphor.Duotone.ShieldChevron,
-      PoiType.FacilityComplex => Phosphor.Duotone.Factory,
-      PoiType.FacilityFamily => Phosphor.Duotone.CirclesThreePlus,
-      PoiType.Facility => Phosphor.Duotone.BuildingOffice,
-      PoiType.Gateway => Phosphor.Duotone.RocketLaunch,
-      PoiType.Shelter => Phosphor.Duotone.Tent,
-      PoiType.Lab => Phosphor.Duotone.Flask,
-
-      _ => Phosphor.Duotone.MapPin
-    };
+    return ChartUtils.GetPOIIcon(((PointOfInterest) Node).PoiType);
   }
+
+  
 }

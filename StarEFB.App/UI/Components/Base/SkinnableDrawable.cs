@@ -14,20 +14,14 @@ public abstract partial class SkinnableDrawable : CompositeDrawable
 
   private List<Action<Theme>> SkinningActions { get; } = new();
 
-  [BackgroundDependencyLoader]
-  private void Load()
-  {
-    ThemeManager.ThemeChanged += OnThemeChanged;
-  }
-
   protected override void LoadComplete()
   {
     base.LoadComplete();
-
-    ApplyTheme(CurrentTheme);
+    ThemeManager.ThemeChanged += OnThemeChanged;
+    OnThemeChanged(CurrentTheme);
   }
 
-  private void OnThemeChanged(Theme theme)
+  protected void OnThemeChanged(Theme theme)
   {
     ApplyTheme(theme);
     foreach (Action<Theme> action in SkinningActions)
@@ -39,6 +33,11 @@ public abstract partial class SkinnableDrawable : CompositeDrawable
   protected void AddSkinningAction(Action<Theme> @delegate)
   {
     SkinningActions.Add(@delegate);
+  }
+
+  protected void ClearSkinningActions()
+  {
+    SkinningActions.Clear();
   }
 
   protected virtual void ApplyTheme(Theme theme)

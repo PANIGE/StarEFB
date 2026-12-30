@@ -12,6 +12,7 @@ using StarEFB.App.Managers.System;
 using StarEFB.App.UI.Components.Base;
 using StarEFB.App.UI.Components.EcamMenuSelector;
 using StarEFB.App.UI.Components.Menus.ChartViewing;
+using StarEFB.App.UI.Components.Menus.ChartViewing.Components;
 using StarEFB.App.UI.Components.Menus.ChartViewing.Components.POIBrowser;
 using StarEFB.App.UI.Components.Menus.Debug;
 using StarEFB.App.UI.Components.Menus.Settings;
@@ -133,6 +134,7 @@ public partial class GameBase : Game
 
     MainDisplay.Add(new ManualChartViewer());
     RightDisplay.Add(new POIBrowser());
+    BottomDisplay.Add(new DocumentSelector());
   }
 
   private void InitializeDependencies()

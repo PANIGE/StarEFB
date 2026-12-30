@@ -56,16 +56,18 @@ public partial class AutoScrollContainer : Container
     get;
     set
     {
+      WaitTimeLeft = OnScrollEnableLeftTimer;
       if (!value && ResetOnDoScroll)
       {
         ScrollContent.Position = new Vector2(0);
-        WaitTimeLeft = WaitTime / 2;
         GoingForward = true;
       }
 
       field = value;
     }
   } = true;
+
+  public float OnScrollEnableLeftTimer { get; init; } = 1500;
 
   /// <summary>
   ///   Do we return to origin position when <see cref="DoScroll" /> is set to false
